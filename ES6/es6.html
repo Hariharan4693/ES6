@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ES6 Examples</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+      padding: 30px;
+    }
+    h2 {
+      color: #333;
+    }
+    pre {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h2>ES6_1: let, const, Template Literals, Default Parameters</h2>
+  <pre id="es6_1"></pre>
+
+  <h2>ES6_2: Destructuring, Spread, Rest Operators</h2>
+  <pre id="es6_2"></pre>
+
+  <h2>ES6_3: Arrow Functions, Classes</h2>
+  <pre id="es6_3"></pre>
+
+  <script>
+    // ES6_1
+    const name = "Hariharan";
+    let age = 22;
+
+    const message = `Hello, my name is ${name} and I am ${age} years old.`;
+
+    function greet(person = "Guest", greeting = "Welcome") {
+      return `${greeting}, ${person}!`;
+    }
+
+    document.getElementById("es6_1").innerText =
+      message + "\n" + greet(name) + "\n" + greet();
+
+    //  ES6_2 
+    const colors = ["Red", "Green", "Blue"];
+    const [first, second, third] = colors;
+
+    const student = { id: 1, name: "Ravi", course: "JS" };
+    const { id, course } = student;
+
+    const newColors = [...colors, "Yellow", "Purple"];
+
+    function sum(...nums) {
+      return nums.reduce((total, n) => total + n, 0);
+    }
+
+    document.getElementById("es6_2").innerText =
+      `Array Destructuring: ${first}, ${second}, ${third}\n` +
+      `Object Destructuring: ID=${id}, Course=${course}\n` +
+      `Spread Operator (New Array): ${newColors.join(", ")}\n` +
+      `Rest Operator (Sum): ${sum(10, 20, 30, 40)}`;
+
+    //  ES6_3 
+    const multiply = (a, b) => a * b;
+
+    class Person {
+      constructor(name, age) {
+        this.name = name;
+        this.age = age;
+      }
+
+      introduce() {
+        return `Hi, I'm ${this.name} and I'm ${this.age} years old.`;
+      }
+    }
+
+    const person1 = new Person("Ravi", 21);
+
+    document.getElementById("es6_3").innerText =
+      `Arrow Function Multiply(5, 4): ${multiply(5, 4)}\n` +
+      person1.introduce();
+  </script>
+</body>
+</html>
